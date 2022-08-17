@@ -1,0 +1,53 @@
+name: unicycler_env
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - _libgcc_mutex=0.1=conda_forge
+  - _openmp_mutex=4.5=2_gnu
+  - _sysroot_linux-64_curr_repodata_hack=3=h5bd9786_13
+  - blast=2.5.0=hc0b0e79_3
+  - boost=1.78.0=py38h514daf8_0
+  - boost-cpp=1.78.0=h75c5d50_1
+  - bzip2=1.0.8=h7f98852_4
+  - ca-certificates=2022.6.15=ha878542_0
+  - icu=70.1=h27087fc_0
+  - kernel-headers_linux-64=3.10.0=h4a8ded7_13
+  - ld_impl_linux-64=2.36.1=hea4e1c9_2
+  - libblas=3.9.0=16_linux64_openblas
+  - libcblas=3.9.0=16_linux64_openblas
+  - libffi=3.4.2=h7f98852_5
+  - libgcc-ng=12.1.0=h8d9b700_16
+  - libgfortran-ng=12.1.0=h69a702a_16
+  - libgfortran5=12.1.0=hdcd56e2_16
+  - libgomp=12.1.0=h8d9b700_16
+  - liblapack=3.9.0=16_linux64_openblas
+  - libnsl=2.0.0=h7f98852_0
+  - libopenblas=0.3.21=pthreads_h78a6416_0
+  - libstdcxx-ng=12.1.0=ha89aaad_16
+  - libuuid=2.32.1=h7f98852_1000
+  - libzlib=1.2.12=h166bdaf_2
+  - llvm-openmp=8.0.1=hc9558a2_0
+  - lz4-c=1.9.3=h9c3ff4c_1
+  - miniasm=0.3_r179=h7132678_3
+  - ncurses=6.3=h27087fc_1
+  - numpy=1.23.1=py38h3a7f9d9_0
+  - openmp=8.0.1=0
+  - openssl=3.0.5=h166bdaf_1
+  - pip=22.2.2=pyhd8ed1ab_0
+  - python=3.8.13=ha86cf86_0_cpython
+  - python_abi=3.8=2_cp38
+  - racon=1.5.0=h7ff8a90_0
+  - readline=8.1.2=h0f457ee_0
+  - setuptools=64.0.0=py38h578d9bd_0
+  - spades=3.15.5=h95f258a_0
+  - sqlite=3.39.2=h4ff8645_0
+  - sysroot_linux-64=2.17=h4a8ded7_13
+  - tk=8.6.12=h27826a3_0
+  - unicycler=0.5.0=py38h3b68952_1
+  - wheel=0.37.1=pyhd8ed1ab_0
+  - xz=5.2.5=h516909a_1
+  - zlib=1.2.12=h166bdaf_2
+  - zstd=1.5.2=h8a70e8d_3
+prefix: /home/aswin/irsingh/miniconda3/envs/unicycler_env
