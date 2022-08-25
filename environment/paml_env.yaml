@@ -1,0 +1,23 @@
+name: paml_env
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - _libgcc_mutex=0.1=conda_forge
+  - _openmp_mutex=4.5=2_gnu
+  - libgcc-ng=12.1.0=h8d9b700_16name: paml_env
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - _libgcc_mutex=0.1=conda_forge
+  - _openmp_mutex=4.5=2_gnu
+  - libgcc-ng=12.1.0=h8d9b700_16
+  - libgomp=12.1.0=h8d9b700_16
+  - paml=4.9=hec16e2b_7
+prefix: /home/aswin/irsingh/miniconda3/envs/paml_env
+  - libgomp=12.1.0=h8d9b700_16
+  - paml=4.9=hec16e2b_7
+prefix: /home/aswin/irsingh/miniconda3/envs/paml_env
