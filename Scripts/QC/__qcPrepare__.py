@@ -26,17 +26,17 @@ class QC(FilePath.resultFolder):
         filesDict=self.worker_Files2Dict()
         print(filesDict)
         for key in filesDict.keys():
-            # if bool(filesDict[key]['Hi-Seq']):
-            #     self.fastqc(filesDict[key]['Hi-Seq'],key)
+            if bool(filesDict[key]['Hi-Seq']):
+                self.fastqc(filesDict[key]['Hi-Seq'],key)
             if bool(filesDict[key]['NanoPore']):
                 self._nano(filesDict[key]['NanoPore'],key)
-    # def fastqc(self,_name:list,_key:str):
-    #     fileName=f"{self.parentScripts}/fastqc_.sh"
-    #     _outdir=self.parentQC+'/fastqc_results/'+_key
-    #     for i in _name:
-    #         _input=f'{self.parentSample}/{_key}/{i}'
-    #         command=f"fastqc {_input} -o {_outdir} -t 25;\n"
-    #         bashWriter(command=command,fileName=fileName,fastqc=True)
+    def fastqc(self,_name:list,_key:str):
+        fileName=f"{self.parentScripts}/fastqc_.sh"
+        _outdir=self.parentQC+'/fastqc_results/'+_key
+        for i in _name:
+            _input=f'{self.parentSample}/{_key}/{i}'
+            command=f"fastqc {_input} -o {_outdir} -t 25;\n"
+            bashWriter(command=command,fileName=fileName,fastqc=True)
     def _nano(self,_name:list,_key:str):
         fileName=f"{self.parentScripts}/nanoqc_.sh"
         _outdir=self.parentQC+'/nanoqc_results/'+_key
