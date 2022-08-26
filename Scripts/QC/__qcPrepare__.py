@@ -43,7 +43,7 @@ class QC(FilePath.resultFolder):
         _name=_name[0]
         _input=f'{self.parentSample}/{_key}/{_name}'
         def nanoqc():
-            command=f"# nanoQC {_input} -o {_outdir};\n"
+            command=f"#nanoQC {_input} -o {_outdir};\n"
             bashWriter(command=command,fileName=fileName,fastqc=False)
         def nanoplot():
             command=f"NanoPlot -t 25--fastq {_input} --raw--N50 -o {_outdir} --verbose > {_outdir}/_NanoPlot_.log;\n"
