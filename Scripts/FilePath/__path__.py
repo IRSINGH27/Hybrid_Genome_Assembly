@@ -4,7 +4,7 @@ class ParentPath:
 		self.parentPath=_parentPath
 		self.folderList()
 	def folderList(self):
-		self.parentResult=self.parentPath+'/'+'Result'
+		self.parentResult=self.parentPath+'/'+'Results'
 		self._folderCreation(self.parentResult)
 		self.parentQC=self.parentPath+'/'+'Quality_Control'
 		self._folderCreation(self.parentQC)
