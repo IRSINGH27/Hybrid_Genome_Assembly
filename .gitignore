@@ -128,5 +128,11 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
-# Data Files
+# Personal File
 Sample_files/
+Quality_Control/
+nohup.out
+pid.txt
+trial*
+*.stderr
+*.stout
