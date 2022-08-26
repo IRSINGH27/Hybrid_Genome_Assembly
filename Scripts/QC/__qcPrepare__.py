@@ -1,23 +1,6 @@
 import sys
-sys.path.insert(0,"/home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Scripts")
+sys.path.insert(0,"../Scripts")
 import FilePath
-
-def bashWriter(command:str,fileName:str,fastqc:bool):
-    from os.path import exists
-    match fastqc:
-        case True:
-            firstTimeContent="#!/bin/bash\nsource ~/miniconda3/etc/profile.d/conda.sh\nconda activate wgs_prepare\n"
-        case False:
-            firstTimeContent="#!/bin/bash\nsource ~/miniconda3/etc/profile.d/conda.sh\nconda activate Nano_qc_env\n"
-    if exists(fileName):
-        with open(fileName,'a') as filehandler:
-            filehandler.write(command)
-    else:
-        with open(fileName,'a') as filehandler:
-            filehandler.write(firstTimeContent)
-            filehandler.write(command)
-        pass
-    del exists,filehandler,firstTimeContent,command
 
 class QC(FilePath.resultFolder):
     def __init__(self):
@@ -36,7 +19,7 @@ class QC(FilePath.resultFolder):
         for i in _name:
             _input=f'{self.parentSample}/{_key}/{i}'
             command=f"fastqc {_input} -o {_outdir} -t 25;\n"
-            bashWriter(command=command,fileName=fileName,fastqc=True)
+            self._bashWriter(command=command,fileName=fileName,fastqc=True)
     def _nano(self,_name:list,_key:str):
         fileName=f"{self.parentScripts}/nanoqc_.sh"
         _outdir=self.parentQC+'/nanoqc_results/'+_key
@@ -44,13 +27,28 @@ class QC(FilePath.resultFolder):
         _input=f'{self.parentSample}/{_key}/{_name}'
         def nanoqc():
             command=f"#nanoQC {_input} -o {_outdir};\n"
-            bashWriter(command=command,fileName=fileName,fastqc=False)
+            self._bashWriter(command=command,fileName=fileName,fastqc=False)
         def nanoplot():
             command=f"NanoPlot -t 25 --fastq {_input} --raw --N50 -o {_outdir} --verbose > {_outdir}/_NanoPlot_.log;\n"
-            bashWriter(command=command,fileName=fileName,fastqc=False)
+            self._bashWriter(command=command,fileName=fileName,fastqc=False)
         nanoqc()
         nanoplot()
-
+    def _bashWriter(self,command:str,fileName:str,fastqc:bool):
+        from os.path import exists
+        match fastqc:
+            case True:
+                firstTimeContent="#!/bin/bash\nsource ~/miniconda3/etc/profile.d/conda.sh\nconda activate wgs_prepare\n"
+            case False:
+                firstTimeContent="#!/bin/bash\nsource ~/miniconda3/etc/profile.d/conda.sh\nconda activate Nano_qc_env\n"
+        if exists(fileName):
+            with open(fileName,'a') as filehandler:
+                filehandler.write(command)
+        else:
+            with open(fileName,'a') as filehandler:
+                filehandler.write(firstTimeContent)
+                filehandler.write(command)
+            pass
+        del exists,filehandler,firstTimeContent,command
 
 
 
