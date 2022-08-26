@@ -46,7 +46,7 @@ class QC(FilePath.resultFolder):
             command=f"#nanoQC {_input} -o {_outdir};\n"
             bashWriter(command=command,fileName=fileName,fastqc=False)
         def nanoplot():
-            command=f"NanoPlot -t 25 --fastq {_input} --raw--N50 -o {_outdir} --verbose > {_outdir}/_NanoPlot_.log;\n"
+            command=f"NanoPlot -t 25 --fastq {_input} --raw --N50 -o {_outdir} --verbose > {_outdir}/_NanoPlot_.log;\n"
             bashWriter(command=command,fileName=fileName,fastqc=False)
         nanoqc()
         nanoplot()
