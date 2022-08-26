@@ -12,6 +12,7 @@ class multiQC(FilePath.ParentPath):
         for sample in sampleFolder:
             fastqcZip=[f'{self.parentFastqc}/{sample}/{_zip}' for _zip in ls(f'{self.parentFastqc}/{sample}') if '.zip' in _zip]
             self.process_multiQC(fastqcZip)
+            del fastqcZip
     def process_multiQC(self,files:str):
         from QC import QC
         _bashWriter=QC._bashWriter
@@ -22,3 +23,4 @@ class multiQC(FilePath.ParentPath):
         _input=_name
         command=f"multiqc {_input} --outdir {_outdir};\n"
         _bashWriter(command=command,fileName=fileName,fastqc=True)
+        del command,_input,_name,_outdir,fileName,_bashWriter
