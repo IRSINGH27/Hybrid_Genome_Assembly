@@ -15,7 +15,7 @@ class multiQC(FilePath.ParentPath):
             del fastqcZip
     def process_multiQC(self,files:str,_key:str):
         from QC import QC
-        _bashWriter=QC._bashWriter
+        _bashWriter=QC()._bashWriter
         del QC
         fileName=f"{self.parentScripts}/multiqc_.sh"
         _outdir=_key
