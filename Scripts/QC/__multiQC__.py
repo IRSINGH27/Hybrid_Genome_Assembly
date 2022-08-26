@@ -11,6 +11,7 @@ class multiQC(FilePath.ParentPath):
         sampleFolder=ls(self.parentFastqc)
         for sample in sampleFolder:
             fastqcZip=[f'{self.parentFastqc}/{sample}/{_zip}' for _zip in ls(f'{self.parentFastqc}/{sample}') if '.zip' in _zip]
+            print(fastqcZip)
             self.process_multiQC(fastqcZip)
             del fastqcZip
     def process_multiQC(self,files:str):
