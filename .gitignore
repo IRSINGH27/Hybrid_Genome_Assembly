@@ -135,4 +135,4 @@ nohup.out
 pid.txt
 trial*
 *.stderr
-*.stout
+*.stdout
