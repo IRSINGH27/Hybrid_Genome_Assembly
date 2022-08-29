@@ -1,0 +1,1 @@
+from .__trimmomatic__ import Trimmomatic
