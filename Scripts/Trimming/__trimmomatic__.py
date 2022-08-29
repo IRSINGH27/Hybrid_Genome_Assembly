@@ -1,4 +1,5 @@
 import sys
+<<<<<<< HEAD
 import zipfile
 sys.path.insert(0,"../Scripts")
 import FilePath
@@ -44,3 +45,7 @@ class Trimmomatic(FilePath.ParentPath):
         raw_record=[i.split('\t') for i in content[result_index[0]:result_index[1]]]
         df=pd.DataFrame.from_records(raw_record[1::],columns=raw_record[0])
         return df
+=======
+sys.path.insert(0,"../Scripts")
+import FilePath
+>>>>>>> 50eee06a5725471b3bf14546a37f51d0151383f0
