@@ -1,4 +1,4 @@
-name: nanoQC_env
+name: long_read_env
 channels:
   - conda-forge
   - bioconda
@@ -92,6 +92,7 @@ dependencies:
   - pillow=9.2.0=py39hd5dbb17_2
   - pip=22.2.2=pyhd8ed1ab_0
   - plotly=5.10.0=pyhd8ed1ab_0
+  - porechop=0.2.4=py39hc16433a_3
   - pthread-stubs=0.4=h36c2ea0_1001
   - pyarrow=8.0.0=py39h992f0b0_0
   - pyparsing=3.0.9=pyhd8ed1ab_0
@@ -123,4 +124,4 @@ dependencies:
   - yaml=0.2.5=h7f98852_2
   - zlib=1.2.12=h166bdaf_2
   - zstd=1.5.2=h6239696_4
-prefix: /home/aswin/irsingh/miniconda3/envs/nanoQC_env
+prefix: /home/aswin/irsingh/miniconda3/envs/long_read_env
