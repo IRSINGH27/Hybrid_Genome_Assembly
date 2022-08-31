@@ -1,6 +1,7 @@
 import sys
 sys.path.insert(0,"../Scripts")
 import FilePath
+from Tools import _bashWriterQC
 
 class QC(FilePath.resultFolder):
     def __init__(self):
@@ -25,35 +26,20 @@ class QC(FilePath.resultFolder):
         if type(_name) is list:
             for i in _name:
                 command=f"fastqc {_input} -o {_outdir} -t 25;\n"
-                self._bashWriter(command=command,fileName=fileName,fastqc=True)
+                _bashWriterQC(command=command,fileName=fileName,fastqc=True)
         else:
             command=f"fastqc {_input} -o {_outdir} -t 25;\n"
-            self._bashWriter(command=command,fileName=fileName,fastqc=True)
+            _bashWriterQC(command=command,fileName=fileName,fastqc=True)
     def _nano(self,fileName:str,_name,_outdir:str,_input:str):
         def nanoqc():
             command=f"#nanoQC {_input} -o {_outdir};\n"
-            self._bashWriter(command=command,fileName=fileName,fastqc=False)
+            _bashWriterQC(command=command,fileName=fileName,fastqc=False)
         def nanoplot():
             command=f"NanoPlot -t 25 --fastq {_input} --raw --N50 -o {_outdir} --verbose > {_outdir}/_NanoPlot_.log;\n"
-            self._bashWriter(command=command,fileName=fileName,fastqc=False)
+            _bashWriterQC(command=command,fileName=fileName,fastqc=False)
         nanoqc()
         nanoplot()
-    def _bashWriter(self,command:str,fileName:str,fastqc:bool):
-        from os.path import exists
-        match fastqc:
-            case True:
-                firstTimeContent="#!/bin/bash\nsource ~/miniconda3/etc/profile.d/conda.sh\nconda activate wgs_prepare\n"
-            case False:
-                firstTimeContent="#!/bin/bash\nsource ~/miniconda3/etc/profile.d/conda.sh\nconda activate Nano_qc_env\n"
-        if exists(fileName):
-            with open(fileName,'a') as filehandler:
-                filehandler.write(command)
-        else:
-            with open(fileName,'a') as filehandler:
-                filehandler.write(firstTimeContent)
-                filehandler.write(command)
-            pass
-        del exists,filehandler,firstTimeContent,command
+    
 
 
 

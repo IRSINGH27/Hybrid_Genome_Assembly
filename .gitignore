@@ -136,3 +136,5 @@ pid.txt
 trial*
 *.stderr
 *.stdout
+test.*
+Results/

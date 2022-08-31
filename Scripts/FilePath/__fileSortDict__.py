@@ -1,5 +1,7 @@
+import sys
+sys.path.insert(0,"../Scripts")
 from .__path__ import ParentPath
-
+from Tools import _folderCreation
 class Files2Dict(ParentPath):
 	def __init__(self):
 		super().__init__()
@@ -36,4 +38,4 @@ class resultFolder(Files2Dict):
 		_path=self.parentQC+'/[folder_list]/'+name
 		_folder_list="fastqc_results,nanoqc_results,quast".split(',')
 		for i in _folder_list:
-			self._folderCreation(_path.replace('[folder_list]',i))
+			_folderCreation(_path.replace('[folder_list]',i))
