@@ -4,7 +4,7 @@ import FilePath
 from Tools import _unzip
 from Tools import ls
 from Tools import _folderCreation
-from Tools import _bashWriterTrim
+from Tools import _bashWriterPrePared
 
 class Prepare_Trimmomatic(FilePath.ParentPath):
     def __init__(self):
@@ -115,7 +115,7 @@ class Trimmomatic(FilePath.ParentPath):
         bash_filename=f'{self.parentScripts}/trimmomatic.sh'
         for _key in self.fastqc_dict.keys():
             command=self.process(_key)
-            _bashWriterTrim(command=command,fileName=bash_filename,porechopper=False)
+            _bashWriterPrePared(command=command,fileName=bash_filename,porechopper=False)
     def process(self,sample_id):
         fastq_file=' '.join([self.parentSample+f'/{sample_id}/{i}' for i in ls(self.parentSample+f'/{sample_id}') if 'Hi_Seq' in i])
         _heading,_tailing=self.fastqc_dict[sample_id]['Heading'],self.fastqc_dict[sample_id]['Tailing']

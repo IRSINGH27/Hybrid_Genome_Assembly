@@ -1,7 +1,7 @@
 import sys
 sys.path.insert(0,"../Scripts")
 import FilePath
-from Tools import _bashWriterQC
+from Tools import _bashWriterPrePared
 
 class QC(FilePath.resultFolder):
     def __init__(self):
@@ -14,7 +14,7 @@ class QC(FilePath.resultFolder):
                 _name=filesDict[key]['Hi-Seq']
                 _outdir=self.parentQC+'/fastqc_results/'+key
                 _fileName=f"{self.parentScripts}/fastqc_.sh"
-                _input=f'{self.parentSample}/{key}/{i}'
+                _input=f'{self.parentSample}/{key}/{_name}'
                 self.fastqc(fileName=_fileName,_name=_name,_outdir=_outdir,_input=_input)
             if bool(filesDict[key]['NanoPore']):
                 _name=filesDict[key]['NanoPore']
@@ -26,17 +26,17 @@ class QC(FilePath.resultFolder):
         if type(_name) is list:
             for i in _name:
                 command=f"fastqc {_input} -o {_outdir} -t 25;\n"
-                _bashWriterQC(command=command,fileName=fileName,fastqc=True)
+                _bashWriterPrePared(command=command,fileName=fileName,fastqc=True)
         else:
             command=f"fastqc {_input} -o {_outdir} -t 25;\n"
-            _bashWriterQC(command=command,fileName=fileName,fastqc=True)
+            _bashWriterPrePared(command=command,fileName=fileName,fastqc=True)
     def _nano(self,fileName:str,_name,_outdir:str,_input:str):
         def nanoqc():
             command=f"#nanoQC {_input} -o {_outdir};\n"
-            _bashWriterQC(command=command,fileName=fileName,fastqc=False)
+            _bashWriterPrePared(command=command,fileName=fileName,fastqc=False)
         def nanoplot():
             command=f"NanoPlot -t 25 --fastq {_input} --raw --N50 -o {_outdir} --verbose > {_outdir}/_NanoPlot_.log;\n"
-            _bashWriterQC(command=command,fileName=fileName,fastqc=False)
+            _bashWriterPrePared(command=command,fileName=fileName,fastqc=False)
         nanoqc()
         nanoplot()
     

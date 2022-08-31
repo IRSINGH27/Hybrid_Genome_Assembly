@@ -1,7 +1,7 @@
 import sys
 sys.path.insert(0,"../Scripts")
 import FilePath
-from Tools import _bashWriter
+from Tools import _bashWriterPrePared
 
 class multiQC(FilePath.ParentPath):
     def __init__(self) -> None:
@@ -20,5 +20,5 @@ class multiQC(FilePath.ParentPath):
         _name=' '.join(files)
         _input=_name
         command=f"multiqc {_input} --outdir {_outdir};\n"
-        _bashWriter(command=command,fileName=fileName,fastqc=True)
+        _bashWriterPrePared(command=command,fileName=fileName,fastqc=True)
         del command,_input,_name,_outdir,fileName
