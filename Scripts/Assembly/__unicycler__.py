@@ -6,7 +6,7 @@ from Tools import ls
 from Tools import _folderCreation
 from Tools import _bashWriterAssembly
 
-class Assembly(FilePath.ParentPath):
+class UAssembly(FilePath.ParentPath):
     def __init__(self) -> None:
         super().__init__()
         self._readDict()
