@@ -1,6 +1,7 @@
 #!/bin/bash
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate wgs_prepare
+
 trimmomatic PE -threads 30 /home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Sample_files/sample_03/Hi_Seq_Isolate3_S2_R1_001.fastq.gz /home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Sample_files/sample_03/Hi_Seq_Isolate3_S2_R2_001.fastq.gz -baseout /home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Results/Trimmed/sample_03/Hi_Seq_T1_sample_03.fastq SLIDINGWINDOW:4:22 LEADING:22 TRAILING:22 MINLEN:35 HEADCROP:19 CROP:77&
 trimmomatic PE -threads 30 /home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Sample_files/sample_105/Hi_Seq_Isolate105_S65_R2_001.fastq.gz /home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Sample_files/sample_105/Hi_Seq_Isolate105_S65_R1_001.fastq.gz -baseout /home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Results/Trimmed/sample_105/Hi_Seq_T1_sample_105.fastq SLIDINGWINDOW:4:22 LEADING:22 TRAILING:22 MINLEN:35 HEADCROP:19 CROP:77&
 trimmomatic PE -threads 30 /home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Sample_files/sample_14/Hi_Seq_Isolate14_S7_R1_001.fastq.gz /home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Sample_files/sample_14/Hi_Seq_Isolate14_S7_R2_001.fastq.gz -baseout /home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Results/Trimmed/sample_14/Hi_Seq_T1_sample_14.fastq SLIDINGWINDOW:4:22 LEADING:22 TRAILING:22 MINLEN:35 HEADCROP:19 CROP:77&
