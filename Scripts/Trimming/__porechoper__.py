@@ -38,7 +38,7 @@ class Porechoper(FilePath.ParentPath):
         _output=f'{_folder}/Nano_pore_T{self.times}_{sample}.fastq'
         match _crop:
             case True:
-                command=f'porechop -i {reads} --format fastq -t 28 --check_reads 10000 -o {_output};\nNanoFilt --length 500 -q {self.phred_threshold} --headcrop {_heading} --tailcrop {_tailing} < {_output}|gzip >{_output}.gzip;\n'
+                command=f'porechop -i {reads} --format fastq -t 28 --check_reads 10000 -o {_output};\nNanoFilt --length 500 -q {self.phred_threshold} --headcrop {_heading} --tailcrop {_tailing} <{_output}|gzip >{_output}.gzip;\n'
             case False:
                 command=f'porechop -i {reads} --format fastq -t 28 --check_reads 10000 -o {_output};\nNanoFilt --length 500 -q {self.phred_threshold} <{_output} >{_output}\n'
         return command
