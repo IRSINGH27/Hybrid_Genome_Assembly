@@ -30,7 +30,7 @@ class Porechoper(FilePath.ParentPath):
         _filename=f'{self.parentScripts}/porechop_nanoflit_trimming.sh'
         for _key in files_dict.keys():
             _heading,_tailing=self._cropgetter(_key)
-            command=self.command_generator(_heading=_heading,_tailing=_tailing,reads=files_dict[_key],sample=_key)
+            command=self.command_generator(_heading=_heading,_tailing=_tailing,reads=files_dict[_key],sample=_key,_crop=False)
             _bashWriterPrePared(command=command,fileName=_filename,fastqc=False)
     def command_generator(self,_heading:int,_tailing:int,reads:str,sample:str,_crop:bool):
         _folder=f'{self.parentResult}/Trimmed/{sample}'
