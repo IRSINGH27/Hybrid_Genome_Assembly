@@ -34,12 +34,13 @@ class Porechoper(FilePath.ParentPath):
             _bashWriterPrePared(command=command,fileName=_filename,fastqc=False)
     def command_generator(self,_heading:int,_tailing:int,reads:str,sample:str,_crop:bool):
         _folder=f'{self.parentResult}/Trimmed/{sample}'
+        _output=f'{_folder}/Raw_Nano_pore_T{self.times}_{sample}.fastq'
         _output=f'{_folder}/Nano_pore_T{self.times}_{sample}.fastq'
         match _crop:
             case True:
-                command=f'porechop -i {reads} --format fastq -t 28 --check_reads 10000 -o {_output};\nNanoFilt --length 500 -q {self.phred_threshold} --headcrop {_heading} --tailcrop {_tailing} < {_output}|gzip > {_output}.gzip;\n'
+                command=f'porechop -i {reads} --format fastq -t 28 --check_reads 10000 -o {_output};\nNanoFilt --length 500 -q {self.phred_threshold} --headcrop {_heading} --tailcrop {_tailing} < {_output}|gzip >{_output}.gzip;\n'
             case False:
-                command=f'porechop -i {reads} --format fastq -t 28 --check_reads 10000 -o {_output};\nNanoFilt --length 500 -q {self.phred_threshold} < {_output}|gzip > {_output}.gzip;\n'
+                command=f'porechop -i {reads} --format fastq -t 28 --check_reads 10000 -o {_output};\nNanoFilt --length 500 -q {self.phred_threshold} <{_output} >{_output}\n'
         return command
     def _cropgetter(self,sample_id):
         import pandas as pd
