@@ -36,6 +36,7 @@ class UAssembly(FilePath.ParentPath):
             command=self._command_generator(_key,_val,_Hybrid)
             _bashWriterAssembly(command=command,fileName=_filename)
     def _command_generator(self,sample:str,_reads:dict,Hybrid:bool):
+        _output=self.parentResult+'/Genome_Assembly/'+sample
         def _subProcessHybrid():
             _output=_output+'_Hybrid/'
             _folderCreation(_output)
@@ -51,7 +52,6 @@ class UAssembly(FilePath.ParentPath):
             command=f'unicycler -1 {Short_Reads[0]} -2 {Short_Reads[2]} -o {_output} -t 28 --min_fasta_length 500 --keep 2&\n'
             del Short_Reads,_output
             return command
-        _output=self.parentResult+'/Genome_Assembly/'+sample
         match Hybrid:
             case True:
                 command=_subProcessHybrid()
