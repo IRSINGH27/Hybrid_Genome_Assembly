@@ -17,8 +17,8 @@ class UAssembly(FilePath.ParentPath):
             if '.' in _key:
                 continue
             else:
-                Short_reads=[file for file in ls(self.parentResult+'/Trimmed/'+_key) if bool(findall(r'Hi.+P[.]fastq',file))]
-                Long_reads=[file for file in ls(self.parentResult+'/Trimmed/'+_key) if bool(findall(r'Nano.+fastq[.]gz',file))]
+                Short_reads=[self.parentResult+'/Trimmed/'+_key+file for file in ls(self.parentResult+'/Trimmed/'+_key) if bool(findall(r'Hi.+P[.]fastq',file))]
+                Long_reads=[self.parentResult+'/Trimmed/'+_key+file for file in ls(self.parentResult+'/Trimmed/'+_key) if bool(findall(r'Nano.+fastq[.]gz',file))]
                 if bool(Long_reads):
                     Long_reads=Long_reads[0]
                 else:
