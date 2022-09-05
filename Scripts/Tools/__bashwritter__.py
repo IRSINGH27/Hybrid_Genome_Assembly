@@ -14,9 +14,13 @@ def _bashWriterPrePared(command:str,fileName:str,fastqc:bool):
             filehandler.write(command)
     del exists,filehandler,firstTimeContent,command
 
-def _bashWriterAssembly(command:str,fileName:str):
+def _bashWriterAssembly(command:str,fileName:str,annotation:bool):
     from os.path import exists
-    firstTimeContent="#!/bin/bash\nsource ~/miniconda3/etc/profile.d/conda.sh;\nconda activate unicycler_evn;\n"
+    match annotation:
+        case False:
+            firstTimeContent="#!/bin/bash\nsource ~/miniconda3/etc/profile.d/conda.sh;\nconda activate unicycler_evn;\n"
+        case True:
+            firstTimeContent="#!/bin/bash\nsource ~/miniconda3/etc/profile.d/conda.sh;\nconda activate annotation_assembly;\n"
     if exists(fileName):
         with open(fileName,'a') as filehandler:
             filehandler.write(command)

@@ -1,4 +1,3 @@
-from fileinput import filename
 import sys
 sys.path.insert(0,"../Scripts")
 import FilePath
@@ -34,7 +33,7 @@ class UAssembly(FilePath.ParentPath):
             else:
                 _Hybrid=True
             command=self._command_generator(_key,_val,_Hybrid)
-            _bashWriterAssembly(command=command,fileName=_filename)
+            _bashWriterAssembly(command=command,fileName=_filename,annotation=False)
     def _command_generator(self,sample:str,_reads:dict,Hybrid:bool):
         _output=self.parentResult+'/Genome_Assembly/'+sample
         match Hybrid:
