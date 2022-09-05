@@ -56,6 +56,6 @@ class UAssembly(FilePath.ParentPath):
         _output=_output+'_Short_Reads_Assembly/'
         _folderCreation(_output)
         Short_Reads=_reads['Short_reads']
-        command=f'unicycler -1 {Short_Reads[0]} -2 {Short_Reads[1]} -o {_output} -t 28 --min_fasta_length 500 --keep 2&\n'
+        command=f'unicycler -1 {Short_Reads[0]} -2 {Short_Reads[1]} -o {_output} -t 28 --min_fasta_length 500 --keep 2;\n'
         del Short_Reads,_output
         return command
