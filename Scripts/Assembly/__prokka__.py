@@ -24,5 +24,5 @@ class prokkaPrepartion(FilePath.ParentPath):
         _output=self.parentResult+'/Genome_Annotation/'+sample
         _folderCreation(_output)
         _genus='Methylobacterium'
-        _command=f'prokka --kingdom Bacteria --genus {_genus} --outdir {_output} --force --addgenes --mrna --prefix {sample} --gram neg --cpus 28 {assembly};\n'
+        _command=f'prokka --kingdom Bacteria --genus {_genus} --species {sample} --outdir {_output} --force --addgenes --mrna --prefix {sample}_assembly_annotation --gram neg --cpus 28 {assembly};\n'
         return _command
