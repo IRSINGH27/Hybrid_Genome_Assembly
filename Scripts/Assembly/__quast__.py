@@ -11,7 +11,7 @@ class Quast(FilePath.ParentPath):
         self.dict_file={}
     def worker(self):
         self._readDict()
-        _fileName=self.parentScript+'/quast_.sh'
+        _fileName=self.parentScripts+'/quast_.sh'
         for _key in self.dict_file.keys():
             _short_reads,_long_read,_assembly=self.dict_file[_key]['Short_reads'],self.dict_file[_key]['Long_reads'],self.dict_file[_key]['assembly']
             command=self._commandGenerator(sample=_key,short_reads=_short_reads,long_read=_long_read,assembly=_assembly)
