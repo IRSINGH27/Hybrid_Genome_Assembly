@@ -41,5 +41,10 @@ class Quast(FilePath.ParentPath):
     def _commandGenerator(self,sample:str,short_reads:list,long_read:str,assembly:str):
         _output=f'{self.parentQC}/quast/{sample}'
         _folderCreation(_output)
-        command=f'quast -1 {short_reads[0]} -2 {short_reads[1]} --nanopore {long_read} -o {_output} -t 28 --silent {assembly};\n'
+        match long_read:
+            case None:
+                command=f'quast -1 {short_reads[0]} -2 {short_reads[1]} -o {_output} -t 28 --silent {assembly};\n'
+            case _:
+                command=f'quast -1 {short_reads[0]} -2 {short_reads[1]} --nanopore {long_read} -o {_output} -t 28 --silent {assembly};\n'
+
         return command
