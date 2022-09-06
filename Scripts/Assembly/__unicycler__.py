@@ -13,9 +13,7 @@ class UAssembly(FilePath.ParentPath):
         from re import findall
         self.dict_trimmedReads={}
         for _key in ls(self.parentResult+'/Trimmed'):
-            if '.' in _key:
-                continue
-            else:
+            if '.' not in _key:
                 Short_reads=[self.parentResult+'/Trimmed/'+_key+'/'+file for file in ls(self.parentResult+'/Trimmed/'+_key) if bool(findall(r'Hi.+P[.]fastq',file))]
                 Long_reads=[self.parentResult+'/Trimmed/'+_key+'/'+file for file in ls(self.parentResult+'/Trimmed/'+_key) if bool(findall(r'Nano.+fastq[.]gz',file))]
                 if bool(Long_reads):
