@@ -19,7 +19,7 @@ class Quast(FilePath.ParentPath):
     def _readDict(self):
         from re import findall
         dict_assembly=self._assemblyGetter()
-        for _key in ls(self.parentResult+'/Trimmed'):
+        for _key in dict_assembly.keys():
             if '.' not in _key:
                 Short_reads=[self.parentResult+'/Trimmed/'+_key+'/'+file for file in ls(self.parentResult+'/Trimmed/'+_key) if bool(findall(r'Hi.+P[.]fastq',file))]
                 Long_reads=[self.parentResult+'/Trimmed/'+_key+'/'+file for file in ls(self.parentResult+'/Trimmed/'+_key) if bool(findall(r'Nano.+fastq[.]gz',file))]
