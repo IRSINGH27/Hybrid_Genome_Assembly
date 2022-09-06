@@ -38,7 +38,7 @@ class Quast(FilePath.ParentPath):
                     sample_id='_'.join(i.split('_')[0:2])
                     dict_assembly[sample_id]=self.parentResult+'/Genome_Assembly/'+i+'/assembly.fasta'
         return dict_assembly
-    def _commandGeneartor(self,sample:str,short_reads:list,long_read:str,assembly:str):
+    def _commandGenerator(self,sample:str,short_reads:list,long_read:str,assembly:str):
         _output=f'{self.parentQC}/quast/{sample}'
         _folderCreation(_output)
         command=f'quast -1 {short_reads[0]} -2 {short_reads[1]} --nanopore {long_read} -o {_output} -t 28 --silent {assembly};\n'
