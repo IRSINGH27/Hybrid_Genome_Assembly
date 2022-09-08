@@ -1,4 +1,3 @@
-from fileinput import filename
 import sys
 sys.path.insert(0,"../Scripts")
 import FilePath
@@ -14,11 +13,9 @@ class UAssembly(FilePath.ParentPath):
         from re import findall
         self.dict_trimmedReads={}
         for _key in ls(self.parentResult+'/Trimmed'):
-            if '.' in _key:
-                continue
-            else:
-                Short_reads=[file for file in ls(self.parentResult+'/Trimmed'+_key) if bool(findall(r'Hi.+P[.]fastq',file))]
-                Long_reads=[file for file in ls(self.parentResult+'/Trimmed'+_key) if bool(findall(r'Nano.+fastq[.]gz',file))]
+            if '.' not in _key:
+                Short_reads=[self.parentResult+'/Trimmed/'+_key+'/'+file for file in ls(self.parentResult+'/Trimmed/'+_key) if bool(findall(r'Hi.+P[.]fastq',file))]
+                Long_reads=[self.parentResult+'/Trimmed/'+_key+'/'+file for file in ls(self.parentResult+'/Trimmed/'+_key) if bool(findall(r'Nano.+fastq[.]gz',file))]
                 if bool(Long_reads):
                     Long_reads=Long_reads[0]
                 else:
@@ -34,28 +31,28 @@ class UAssembly(FilePath.ParentPath):
             else:
                 _Hybrid=True
             command=self._command_generator(_key,_val,_Hybrid)
-            _bashWriterAssembly(command=command,fileName=_filename)
+            _bashWriterAssembly(command=command,fileName=_filename,annotation=False)
     def _command_generator(self,sample:str,_reads:dict,Hybrid:bool):
         _output=self.parentResult+'/Genome_Assembly/'+sample
         match Hybrid:
             case True:
-                command=_subProcessHybrid()
+                command=self._subProcessHybrid(_output=_output,_reads=_reads)
                 return command
             case False:
-                command=_subProcessNonHybrid()
+                command=self._subProcessNonHybrid(_output=_output,_reads=_reads)
                 return command
-        def _subProcessHybrid():
-            _output=_output+'_Hybrid/'
-            _folderCreation(_output)
-            Short_Reads=_reads['Short_reads']
-            Long_Reads=_reads['Long_reads']
-            command=f'unicycler -1 {Short_Reads[0]} -2 {Short_Reads[2]} -l {Long_Reads} -o {_output} -t 28 --min_fasta_length 500 --keep 2&\n'
-            del Short_Reads,Long_Reads,_output
-            return command
-        def _subProcessNonHybrid():
-            _output=_output+'_Short_Reads_Assembly/'
-            _folderCreation(_output)
-            Short_Reads=_reads['Short_reads']
-            command=f'unicycler -1 {Short_Reads[0]} -2 {Short_Reads[2]} -o {_output} -t 28 --min_fasta_length 500 --keep 2&\n'
-            del Short_Reads,_output
-            return command
+    def _subProcessHybrid(self,_output,_reads):
+        _output=_output+'_Hybrid/'
+        _folderCreation(_output)
+        Short_Reads=_reads['Short_reads']
+        Long_Reads=_reads['Long_reads']
+        command=f'unicycler -1 {Short_Reads[0]} -2 {Short_Reads[1]} -l {Long_Reads} -o {_output} -t 28 --min_fasta_length 500 --keep 2&\n'
+        del Short_Reads,Long_Reads,_output
+        return command
+    def _subProcessNonHybrid(self,_output,_reads):
+        _output=_output+'_Short_Reads_Assembly/'
+        _folderCreation(_output)
+        Short_Reads=_reads['Short_reads']
+        command=f'unicycler -1 {Short_Reads[0]} -2 {Short_Reads[1]} -o {_output} -t 28 --min_fasta_length 500 --keep 2;\n'
+        del Short_Reads,_output
+        return command
