@@ -5,7 +5,7 @@ from Tools import ls
 from Tools import _folderCreation
 from Tools import _bashWriterAssembly
 
-class prokkaPrepartion(FilePath.ParentPath):
+class Prokka(FilePath.ParentPath):
     def __init__(self) -> None:
         super().__init__()
     def worker(self):
