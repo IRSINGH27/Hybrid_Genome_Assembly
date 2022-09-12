@@ -19,16 +19,18 @@ class UniPort_API:
         return 1
     def worker(self):
         # for i in self.organism_list.index:
-        for j in self.ec_genes.index:
-            # taxid=self.organism_list.at[i,'5']
-            taxid='407'
-            print(taxid,j)
-            ec=j
-            value=self._requests_getter(_taxid=taxid,_ec=ec)
-            if 'None'== value:
-                self._protein_folder(_ec=ec,_value=value,error=True,_taxid=taxid)
-            else:
-                self._protein_folder(_ec=ec,_value=value,error=False)
+        taxid_list=["908290","1736364","29429","1010610","1736256","374424","410"]
+        for i in taxid_list:
+            for j in self.ec_genes.index:
+                # taxid=self.organism_list.at[i,'5']
+                taxid=i
+                print(taxid,j)
+                ec=j
+                value=self._requests_getter(_taxid=taxid,_ec=ec)
+                if 'None'== value:
+                    self._protein_folder(_ec=ec,_value=value,error=True,_taxid=taxid)
+                else:
+                    self._protein_folder(_ec=ec,_value=value,error=False)
     def _requests_getter(self,_taxid,_ec):
         # _protein="%20".join(_ec.split(' '))
         from requests import get
