@@ -138,6 +138,5 @@ trial*
 *.stdout
 test.*
 Results/
-Tree/
 temp_tree/
 temp_2_Tree/
