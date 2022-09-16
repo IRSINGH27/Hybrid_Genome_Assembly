@@ -43,8 +43,8 @@ class UniPort_API:
         if value.ok :
             value = value.text
             if bool(value):
-                # if len(re.findall(r'[>]tr[|]|sp[|]',value))>1:
-                    # value=self._value_selector(value)
+                if len(re.findall(r'[>]tr[|]|sp[|]',value))>1:
+                    value=self._value_selector(value)
                 value=value.replace('OX=','taxid=')
                 return value
             else:
