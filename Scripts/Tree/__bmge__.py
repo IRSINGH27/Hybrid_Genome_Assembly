@@ -41,3 +41,36 @@ class iqtree(FilePath.ParentPath):
         _tree_output=self.tree_files[ec]+ec
         _command=f'iqtree -s {_msa_file} -st AA -pre {_tree_output} -nt 20 -bb 2000;\n'
         _bashWriterMuscle(command=_command,fileName=_name,muscle=True)
+    def branche_nameCorrection(self):
+        from Bio import Phylo
+        self.con_tree_files={}
+        for ec in self.tree_files.keys():
+            self.con_tree_files[ec]=self.tree_files[ec]+ec+'.contree'
+            _temp_tree=Phylo.read(self.con_tree_files[ec],'newick')
+            for branch in _temp_tree.get_terminals():
+                _name=branch.name
+                branch.name=self.__taxidGetter(_id=_name,_ec=ec)
+            fileHandler=open(self.tree_files[ec]+ec+'.tree','w')
+            Phylo.write(_temp_tree,fileHandler,format='newick')
+            fileHandler.close()
+    def __taxidGetter(self,_id,_ec):
+        from Bio import SeqIO
+        from re import findall
+        if 'sample' in _id:
+            return _id
+        else:
+            _val=_id.split('_')[1]
+            _msa_file=SeqIO.to_dict(SeqIO.parse(self.msa_files[_ec],'fasta'))
+            for i in _msa_file.keys():
+                if _val in i:
+                    _taxid=findall(r'taxid=\d+',_msa_file[i].description)[0].replace('taxid=','')
+                    return _taxid
+    def Prepareconsense(self):
+        fileHandler=open(self.parentResult+'/Tree/Iqtree/ec_set.tree','w')
+        for ec in self.tree_files.keys():
+            with open(self.tree_files[ec]+ec+'.tree','r') as fileH:
+                content=fileH.read()
+            fileHandler.write(content+'\n')
+        fileHandler.close()
+
+            
