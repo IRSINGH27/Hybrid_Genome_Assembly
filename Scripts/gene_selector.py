@@ -36,7 +36,7 @@ def correction(lis_):
 def taxi(item):
     y=item.split('\n')[0:-1]
     k=y[0]
-    taxid=+'>'+re.findall(r'taxid=\d+',k)[0]+'\n'
+    taxid='>'+re.findall(r'taxid=\d+',k)[0].replace('taxid=','')+'\n'
     content=taxid+'\n'+y[-1]+'\n'
     return content
 
