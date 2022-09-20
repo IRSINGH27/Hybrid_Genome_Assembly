@@ -37,9 +37,13 @@ def taxi(item):
     y=item.split('\n')[0:-1]
     print(y)
     k=y[0]
-    taxid='>'+re.findall(r'taxid=\d+',k)[0].replace('taxid=','')+'\n'
-    content=taxid+'\n'+y[-1]+'\n'
-    return content
+    try:
+        taxid='>'+re.findall(r'taxid=\d+',k)[0].replace('taxid=','')+'\n'
+        content=taxid+'\n'+y[-1]+'\n'
+        return content
+    except:
+        content=other(item)
+        return content
 
 def other(item):
     y=item.split('\n')[0:-1]
