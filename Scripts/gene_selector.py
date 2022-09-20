@@ -8,7 +8,7 @@ def main():
     for i in ls(_path):
         if '.fasta' in i:
             content=''
-            lis=list(SeqIO.parse(_path+'/'+i,'fasta')
+            lis=list(SeqIO.parse(_path+'/'+i,'fasta'))
             lis_=correction(lis)
             del lis
             for j in lis_
