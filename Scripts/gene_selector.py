@@ -2,7 +2,7 @@ from Tools import hmmPandas
 from Tools import ls
 from Bio import SeqIO
 import re
-_path='/home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Results/Tree/addition_genomes/ec_genes/protein_name_corrected'
+_path='/home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Results/Tree/addition_genomes/ec_genes/protein_name_corrected/'
 _protein='/home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Results/Tree/Proteins'
 def main():
     for i in ls(_path):
