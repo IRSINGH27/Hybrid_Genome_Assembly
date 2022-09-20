@@ -13,15 +13,12 @@ def main():
                 pass
             elif 'tr|' in i:
                 y=re.findall(r'taxid=\d+',str(val[i].description))[0].replace('taxid=','')
-                val[i].description=y
-                val[i].name=y
-                val[i].id=y
+                content='>'+y+'\n'+str(val.seq)+'\n'
             else:
                 y=other_prepare(i)
-                val[i].description=y
-                val[i].name=y
-                val[i].id=y
-            SeqIO.write(val,filehander,'fasta')
+                content='>'+y+'\n'+str(val.seq)+'\n'
+            filehander.write(content)
+        filehander.close()
 
 
 
