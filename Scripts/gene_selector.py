@@ -11,7 +11,7 @@ def main():
             lis=list(SeqIO.parse(_path+'/'+i,'fasta'))
             lis_=correction(lis)
             del lis
-            for j in lis_
+            for j in lis_:
                 if 'taxid' in val:
                     val=taxi(j)
                     with open(_path+'/protein_name_corrected/'+i,'a') as f:
