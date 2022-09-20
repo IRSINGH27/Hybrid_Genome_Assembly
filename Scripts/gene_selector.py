@@ -12,14 +12,8 @@ def main():
             lis_=correction(lis)
             del lis
             for j in lis_:
-                if 'sample' in j:
-                    val=j
-                    with open(_path+'/protein_name_corrected/'+i,'a') as f:
-                        f.write(val)
-                else:
-                    val=taxi(j)
-                    with open(_path+'/protein_name_corrected/'+i,'a') as f:
-                        f.write(val)
+                with open(_path+'/protein_name_corrected/'+i,'a') as f:
+                    f.write(j)
                 
 
 def correction(lis_):
