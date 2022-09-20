@@ -36,10 +36,10 @@ def taxi(item):
     k=y[0]
     try:
         taxid='>'+re.findall(r'taxid=\d+',k)[0].replace('taxid=','')+'\n'
-        content=taxid+'\n'+y[-1]+'\n'
+        content=taxid+y[-1]+'\n'
         return content
     except:
-        content='>'+other(item)+'\n'+y[-1]+'\n'
+        content=other(item)+'\n'+y[-1]+'\n'
         return content
 
 def other(item):
