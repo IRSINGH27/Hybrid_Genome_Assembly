@@ -15,7 +15,7 @@ def main():
                 y=re.findall(r'taxid=\d+',str(val[j].description))[0].replace('taxid=','')
                 content='>'+y+'\n'+str(val[j].seq)+'\n'
             else:
-                y=other_prepare(i)
+                y=other_prepare(j)
                 content='>'+y+'\n'+str(val[j].seq)+'\n'
             filehander.write(content)
         filehander.close()
