@@ -12,11 +12,11 @@ def main():
             lis_=correction(lis)
             del lis
             for j in lis_:
-                if 'taxid' in val:
+                if 'taxid' in j:
                     val=taxi(j)
                     with open(_path+'/protein_name_corrected/'+i,'a') as f:
                         f.write(val)
-                elif 'sample' in val:
+                elif 'sample' in j:
                     val=j
                     with open(_path+'/protein_name_corrected/'+i,'a') as f:
                         f.write(val)
