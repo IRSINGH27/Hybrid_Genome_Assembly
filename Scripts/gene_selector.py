@@ -30,7 +30,7 @@ def val_getter(df,genome):
 
 def fasta_getter(genomes,key):
     from Bio import SeqIO
-    val=Seq.to_dict(SeqIO.parse(genomes,'fasta'))
+    val=SeqIO.to_dict(SeqIO.parse(genomes,'fasta'))
     content='>'+str(val[key].description)+'\n'+str(val[key].seq)
     return content
 
