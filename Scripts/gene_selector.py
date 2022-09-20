@@ -14,7 +14,7 @@ def tsv_getter():
             for j in ls(_path+'/'+i):
                 if '.tsv' in j:
                     _genome=_path+'/'+i+'/'+i+'.faa'
-                    df=hmmPandas(_path+'/'+i+j)
+                    df=hmmPandas(_path+'/'+i+'/'+j)
                     val=val_getter(df=df,genome=_genome)
                     writter(val=val,j=j)
                     # temp_dict[j.replace('.tsv','')]=val
@@ -40,3 +40,4 @@ def writter(val,j):
     with open(_path+'/'+'ec_genes'+j+'.fasta','a') as f:
         content_2=content+'\n'+val
         f.write(content_2)
+
