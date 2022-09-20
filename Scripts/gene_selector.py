@@ -9,18 +9,25 @@ def main():
 def tsv_getter():
     # _dict={}
     for i in ls(_path):
+        try:
         # temp_dict={}
-        if 'GCF' in i:
-            for j in ls(_path+'/'+i):
-                if '.tsv' in j:
-                    _genome=_path+'/'+i+'/'+i+'.faa'
-                    df=hmmPandas(_path+'/'+i+'/'+j)
-                    val=val_getter(df=df,genome=_genome)
-                    writter(val=val,j=j)
-                    # temp_dict[j.replace('.tsv','')]=val
-            # _dict[i]=temp_dict
-        else:
-            continue
+            if 'GCF' in i:
+                for j in ls(_path+'/'+i):
+                    if '.tsv' in j:
+                        _genome=_path+'/'+i+'/'+i+'.faa'
+                        try:
+                            df=hmmPandas(_path+'/'+i+'/'+j)
+                        except:
+                            print(i,j)
+                            raise expection
+                        val=val_getter(df=df,genome=_genome)
+                        writter(val=val,j=j)
+                        # temp_dict[j.replace('.tsv','')]=val
+                # _dict[i]=temp_dict
+            else:
+                continue
+        except:
+            break
 
 def val_getter(df,genome):
     _df=df.sort_values(by=['e_value','score'],ascending=[True,False])
