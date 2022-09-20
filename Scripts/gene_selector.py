@@ -42,7 +42,7 @@ def taxi(item):
         content=taxid+'\n'+y[-1]+'\n'
         return content
     except:
-        content=+'>'+other(item)+'\n'+y[-1]+'\n'
+        content='>'+other(item)+'\n'+y[-1]+'\n'
         return content
 
 def other(item):
