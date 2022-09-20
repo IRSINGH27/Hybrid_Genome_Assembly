@@ -1,5 +1,5 @@
-from .Tools import hmmPandas
-from .Tools import ls
+from Tools import hmmPandas
+from Tools import ls
 
 _path='/home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Results/Tree/addition_genomes'
 _protein='/home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Results/Tree/Proteins'
