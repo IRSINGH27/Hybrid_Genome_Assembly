@@ -12,7 +12,7 @@ def main():
             lis_=correction(lis)
             del lis
             for j in lis_:
-                if 'taxid' in j:
+                if 'taxid=' in j:
                     val=taxi(j)
                     with open(_path+'/protein_name_corrected/'+i,'a') as f:
                         f.write(val)
@@ -35,6 +35,7 @@ def correction(lis_):
 
 def taxi(item):
     y=item.split('\n')[0:-1]
+    print(y)
     k=y[0]
     taxid='>'+re.findall(r'taxid=\d+',k)[0].replace('taxid=','')+'\n'
     content=taxid+'\n'+y[-1]+'\n'
