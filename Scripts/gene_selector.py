@@ -35,14 +35,14 @@ def correction(lis_):
 
 def taxi(item):
     y=item.split('\n')[0:-1]
-    print(y)
+    # print(y)
     k=y[0]
     try:
         taxid='>'+re.findall(r'taxid=\d+',k)[0].replace('taxid=','')+'\n'
         content=taxid+'\n'+y[-1]+'\n'
         return content
     except:
-        content=other(item)
+        content=+'>'+other(item)+'\n'+y[-1]+'\n'
         return content
 
 def other(item):
