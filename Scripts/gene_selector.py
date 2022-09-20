@@ -37,7 +37,7 @@ def fasta_getter(genomes,key):
 def writter(val,j):
     with open(_protein+'/'+j.replace('.tsv','')+'.fasta','r') as f:
         content=f.read()
-    with open(_path+'/'+'ec_genes'+j.replace('.tsv','')+'.fasta','a') as f:
+    with open(_path+'/'+'ec_genes/'+j.replace('.tsv','')+'.fasta','a') as f:
         content_2=content+'\n'+val
         f.write(content_2)
 
