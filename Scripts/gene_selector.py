@@ -12,18 +12,15 @@ def main():
             lis_=correction(lis)
             del lis
             for j in lis_:
-                if 'taxid=' in j:
-                    val=taxi(j)
-                    with open(_path+'/protein_name_corrected/'+i,'a') as f:
-                        f.write(val)
-                elif 'sample' in j:
+                if 'sample' in j:
                     val=j
                     with open(_path+'/protein_name_corrected/'+i,'a') as f:
                         f.write(val)
                 else:
-                    val=other(j)
+                    val=taxi(j)
                     with open(_path+'/protein_name_corrected/'+i,'a') as f:
                         f.write(val)
+                
 
 def correction(lis_):
     y=[]
@@ -57,4 +54,5 @@ def other_prepare(key):
     _dict={i:SeqIO.to_dict(SeqIO.parse('/home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Results/Tree/addition_genomes/'+i+'/'+i+'.faa','fasta')) for i in ls('/home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly/Results/Tree/addition_genomes/') if 'GCF' in i}
     for i in _dict.keys():
         if key in _dict[i].keys():
-            return '_'.join(i.split('_')[0:2])
+            val='>'+'_'.join(i.split('_')[0:2])
+            return val
