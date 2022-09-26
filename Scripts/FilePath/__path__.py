@@ -1,8 +1,9 @@
 import sys
+import os
 sys.path.insert(0,"../Scripts")
 from Tools import _folderCreation
 
-_parentPath="/home/aswin/irsingh/Rotation/rotation_1/Hybrid_Genome_Assembly"
+_parentPath=os.getcwd()
 class ParentPath:
 	def __init__(self):
 		self.parentPath=_parentPath
