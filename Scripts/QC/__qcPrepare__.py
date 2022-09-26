@@ -14,8 +14,9 @@ class QC(FilePath.resultFolder):
                 _name=filesDict[key]['Hi-Seq']
                 _outdir=self.parentQC+'/fastqc_results/'+key
                 _fileName=f"{self.parentScripts}/fastqc_.sh"
-                _input=f'{self.parentSample}/{key}/{_name}'
-                self.fastqc(fileName=_fileName,_name=_name,_outdir=_outdir,_input=_input)
+                for j in _name:
+                    _input=f'{self.parentSample}/{key}/{_name}'
+                    self.fastqc(fileName=_fileName,_name=_name,_outdir=_outdir,_input=_input)
             if bool(filesDict[key]['NanoPore']):
                 _name=filesDict[key]['NanoPore']
                 _outdir=self.parentQC+'/nanoqc_results/'+key
