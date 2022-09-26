@@ -15,9 +15,9 @@ class QC(FilePath.resultFolder):
                 _outdir=self.parentQC+'/fastqc_results/'+key
                 _fileName=f"{self.parentScripts}/fastqc_.sh"
                 if type(_name) is list:
-                    for j in _name:
-                        _input=f'{self.parentSample}/{key}/{j}'
-                        self.fastqc(fileName=_fileName,_name=_name,_outdir=_outdir,_input=_input)
+                    _files=' '.join(_name)
+                    _input=f'{self.parentSample}/{key}/{_files}'
+                    self.fastqc(fileName=_fileName,_name=_name,_outdir=_outdir,_input=_input)
                 else:
                     _input=f'{self.parentSample}/{key}/{_name}'
                     self.fastqc(fileName=_fileName,_name=_name,_outdir=_outdir,_input=_input)
