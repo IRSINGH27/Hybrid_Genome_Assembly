@@ -14,8 +14,12 @@ class QC(FilePath.resultFolder):
                 _name=filesDict[key]['Hi-Seq']
                 _outdir=self.parentQC+'/fastqc_results/'+key
                 _fileName=f"{self.parentScripts}/fastqc_.sh"
-                for j in _name:
-                    _input=f'{self.parentSample}/{key}/{j}'
+                if type(_name) is list:
+                    for j in _name:
+                        _input=f'{self.parentSample}/{key}/{j}'
+                        self.fastqc(fileName=_fileName,_name=_name,_outdir=_outdir,_input=_input)
+                else:
+                    _input=f'{self.parentSample}/{key}/{_name}'
                     self.fastqc(fileName=_fileName,_name=_name,_outdir=_outdir,_input=_input)
             if bool(filesDict[key]['NanoPore']):
                 _name=filesDict[key]['NanoPore']
@@ -24,10 +28,8 @@ class QC(FilePath.resultFolder):
                 _input=f'{self.parentSample}/{key}/{_name}'
                 self._nano(fileName=_fileName,_name=_name,_outdir=_outdir,_input=_input),
     def fastqc(self,fileName:str,_name,_outdir:str,_input:str):
-        if type(_name) is list:
-            for i in _name:
-                command=f"fastqc {_input} -o {_outdir} -t 25;\n"
-                _bashWriterPrePared(command=command,fileName=fileName,fastqc=True)
+        command=f"fastqc {_input} -o {_outdir} -t 25;\n"
+        _bashWriterPrePared(command=command,fileName=fileName,fastqc=True)
         else:
             command=f"fastqc {_input} -o {_outdir} -t 25;\n"
             _bashWriterPrePared(command=command,fileName=fileName,fastqc=True)
