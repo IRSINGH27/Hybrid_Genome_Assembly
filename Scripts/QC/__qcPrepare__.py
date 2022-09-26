@@ -30,9 +30,6 @@ class QC(FilePath.resultFolder):
     def fastqc(self,fileName:str,_name,_outdir:str,_input:str):
         command=f"fastqc {_input} -o {_outdir} -t 25;\n"
         _bashWriterPrePared(command=command,fileName=fileName,fastqc=True)
-        else:
-            command=f"fastqc {_input} -o {_outdir} -t 25;\n"
-            _bashWriterPrePared(command=command,fileName=fileName,fastqc=True)
     def _nano(self,fileName:str,_name,_outdir:str,_input:str):
         def nanoqc():
             command=f"#nanoQC {_input} -o {_outdir};\n"
